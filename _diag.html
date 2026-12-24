@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>diag</title></head><body>
+<pre id="out">loading...</pre>
+<script src="config.js?v=supa2"></script>
+<script src="vendor/cloudbase.full.js?v=supa2"></script>
+<script>
+var out = document.getElementById('out');
+function log(s){ out.textContent += '\n' + s; }
+out.textContent = 'HF_CONFIG=' + JSON.stringify(window.HF_CONFIG);
+log('cloudbase=' + (window.cloudbase ? 'OK' : 'MISSING'));
+var c = window.cloudbase && window.cloudbase.init({env: HF_CONFIG.env, region: HF_CONFIG.region});
+c.auth.signInWithPassword({username:'chenli',password:'hf.123456'}).then(function(r){
+  log('LOGIN data=' + JSON.stringify(r.data && r.data.user) + ' err=' + JSON.stringify(r.error));
+  if(r.error){ log('err.code=' + r.error.code + ' err.status=' + r.error.status + ' raw=' + JSON.stringify(r.error.raw)); return; }
+  return c.rdb().from('people').select('*').then(function(q){
+    log('PEOPLE count=' + (q.data ? q.data.length : 'null') + ' err=' + JSON.stringify(q.error));
+    log('PEOPLE first=' + JSON.stringify(q.data && q.data[0]));
+  });
+}).catch(function(e){ log('CATCH ' + e); });
+</script>
+</body></html>
