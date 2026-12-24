@@ -3,7 +3,7 @@
  * 避免离线缓存过期的人员、签证、行程数据。
  * 升级缓存：改下面的 CACHE 版本号即可（例如 v1 -> v2）。
  */
-const CACHE = 'hf-shell-v3';
+const CACHE = 'hf-shell-supa-v2';
 const SHELL = [
   './',
   './index.html',
