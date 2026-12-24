@@ -1,35 +1,32 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>diag4</title></head><body>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>diag5</title></head><body>
 <pre id="out">checking...</pre>
 <script>
 var out = document.getElementById('out');
 function log(s){ out.textContent += '\n' + s; }
-(async function(){
-  try {
-    var cr = await fetch('./config.js?v=supa2&nc=' + Date.now(), {cache:'no-store'});
-    log('CONFIG hasSupa=' + ((await cr.text()).indexOf('supaUrl') >= 0));
-    var vr = await fetch('./vendor/cloudbase.full.js?v=supa2&nc=' + Date.now(), {cache:'no-store'});
-    var vt = await vr.text();
-    log('COMPAT len=' + vt.length + ' isCompat=' + (vt.indexOf('Supabase 兼容适配层') >= 0));
-    var sr = await fetch('./sw.js?nc=' + Date.now(), {cache:'no-store'});
-    var st = await sr.text();
-    log('SW cache=' + (st.match(/CACHE = '([^']+)'/) || [])[1]);
-    log('SW controller=' + (navigator.serviceWorker.controller ? navigator.serviceWorker.controller.scriptURL : 'none'));
-    // load main app in iframe, then inspect its runtime
-    var f = document.createElement('iframe');
-    f.style.cssText = 'width:100px;height:100px;border:1px solid #ccc';
-    document.body.appendChild(f);
-    f.src = './?iframecheck=' + Date.now();
-    f.addEventListener('load', function(){
-      setTimeout(function(){
-        try {
-          var w = f.contentWindow;
-          log('IFRAME HF_CONFIG=' + JSON.stringify(w.HF_CONFIG));
-          log('IFRAME HF=' + (w.HF ? 'OK' : 'MISSING') + ' bootErr=' + w.HF_BOOT_ERROR);
-          log('IFRAME cloudbase=' + (w.cloudbase ? 'OK' : 'MISSING'));
-        } catch(e){ log('IFRAME err ' + e); }
-      }, 800);
-    });
-  } catch(e) { log('ERR ' + e); }
-})();
+var f = document.createElement('iframe');
+f.style.cssText = 'width:100px;height:100px;border:1px solid #ccc';
+document.body.appendChild(f);
+f.src = './?iframelogin=' + Date.now();
+f.addEventListener('load', function(){
+  setTimeout(function(){
+    try {
+      var w = f.contentWindow;
+      log('HF=' + (w.HF ? 'OK' : 'MISSING'));
+      var origFetch = w.fetch;
+      w.fetch = function(){
+        return origFetch.apply(w, arguments).then(function(res){
+          if(!res.ok) log('FETCH_FAIL ' + arguments[0] + ' -> ' + res.status);
+          return res;
+        });
+      };
+      // set localStorage session key same as compat uses? just call HF.signIn
+      w.HF.signIn('chenli','hf.123456').then(function(r){
+        log('LOGIN r=' + JSON.stringify(r));
+        return w.HF.list('people');
+      }).then(function(p){ log('PEOPLE=' + (p && p.length)); })
+      .catch(function(e){ log('ERR=' + (e && e.message) + ' authKind=' + (e && e.authKind)); });
+    } catch(e){ log('ERR ' + e); }
+  }, 1000);
+});
 </script>
 </body></html>
