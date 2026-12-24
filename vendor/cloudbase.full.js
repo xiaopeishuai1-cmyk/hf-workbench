@@ -5,13 +5,15 @@
  */
 (function (global) {
   'use strict';
-  var cfg = global.HF_CONFIG || {};
-  var BASE = String(cfg.supaUrl || '').replace(/\/+$/, '');
-  var ANON = String(cfg.anonKey || '');
+  // 注意：本脚本在 index.html 中先于 config.js 加载，因此必须在每次调用时
+  // 动态读取 global.HF_CONFIG，不能在 IIFE 执行时缓存（那时配置尚未就绪）。
+  function cfg() { return global.HF_CONFIG || {}; }
+  function BASE() { return String(cfg().supaUrl || '').replace(/\/+$/, ''); }
+  function ANON() { return String(cfg().anonKey || ''); }
   var STORE = 'hf_supa_session_v1';
 
   function url(path, query) {
-    var u = BASE + path;
+    var u = BASE() + path;
     if (query) u += (u.indexOf('?') >= 0 ? '&' : '?') + query;
     return u;
   }
@@ -47,7 +49,7 @@
     };
   }
   function headers(extra, token) {
-    var h = { 'apikey': ANON, 'Content-Type': 'application/json' };
+    var h = { 'apikey': ANON(), 'Content-Type': 'application/json' };
     if (token) h['Authorization'] = 'Bearer ' + token;
     if (extra) Object.keys(extra).forEach(function (k) { h[k] = extra[k]; });
     return h;
@@ -207,8 +209,8 @@
   function StorageBucket(name) {
     this.name = name;
     this.http = {
-      gatewayOrigin: function () { return BASE + '/storage/v1'; },
-      toFullUrl: function (u) { return /^https?:\/\//i.test(u) ? u : BASE + '/storage/v1' + u; }
+      gatewayOrigin: function () { return BASE() + '/storage/v1'; },
+      toFullUrl: function (u) { return /^https?:\/\//i.test(u) ? u : BASE() + '/storage/v1' + u; }
     };
   }
   StorageBucket.prototype.upload = function (path, blob) {
@@ -217,7 +219,7 @@
       return fetch(url('/storage/v1/object/' + encodeURIComponent(self.name) + '/' + path.split('/').map(encodeURIComponent).join('/')), {
         method: 'POST',
         headers: {
-          'apikey': ANON,
+          'apikey': ANON(),
           'Authorization': 'Bearer ' + token,
           'Content-Type': blob.type || 'application/octet-stream',
           'x-upsert': 'true'
@@ -257,7 +259,7 @@
   };
 
   var storage = {
-    from: function (name) { return new StorageBucket(name || cfg.bucket || 'hf'); }
+    from: function (name) { return new StorageBucket(name || cfg().bucket || 'hf'); }
   };
 
   global.cloudbase = {
@@ -266,7 +268,7 @@
         auth: auth,
         rdb: function () { return { from: function (t) { return new Query(t); } }; },
         storage: storage,
-        deleteFile: function (p) { return storage.from(cfg.bucket || 'hf').remove(p.fileList || []); }
+        deleteFile: function (p) { return storage.from(cfg().bucket || 'hf').remove(p.fileList || []); }
       };
     }
   };
