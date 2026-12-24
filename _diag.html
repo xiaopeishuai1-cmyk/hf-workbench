@@ -1,20 +1,18 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>diag2</title></head><body>
-<pre id="out">loading...</pre>
-<script src="config.js?v=supa2"></script>
-<script src="vendor/cloudbase.full.js?v=supa2"></script>
-<script src="cloud.js?v=31"></script>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>cleanup</title></head><body>
+<pre id="out">cleaning...</pre>
 <script>
 var out = document.getElementById('out');
 function log(s){ out.textContent += '\n' + s; }
-out.textContent = 'HF_BOOT_ERROR=' + window.HF_BOOT_ERROR + ' HF=' + (window.HF ? 'OK' : 'MISSING');
-log('CFG=' + JSON.stringify(window.HF_CONFIG));
-window.HF.signIn('chenli','hf.123456').then(function(r){
-  log('HF.signIn OK=' + JSON.stringify(r && r.data && r.data.user));
-  return window.HF.list('people');
-}).then(function(p){
-  log('HF.list people=' + (p && p.length));
-  var photo = p && p.find(function(x){return x.photo || x.passport_photo;});
-  if(photo){ var k = photo.photo || photo.passport_photo; return window.HF.signedUrl(k).then(function(u){ log('SIGNED URL=' + u); }); }
-}).catch(function(e){ log('ERR=' + (e && e.message) + ' authKind=' + (e && e.authKind) + ' raw=' + JSON.stringify(e && e.raw)); });
+(async function(){
+  try {
+    var regs = await navigator.serviceWorker.getRegistrations();
+    log('SW registrations=' + regs.length);
+    for (var r of regs) { await r.unregister(); log('unregistered ' + r.scope); }
+    var keys = await caches.keys();
+    log('cache keys=' + JSON.stringify(keys));
+    for (var k of keys) { var ok = await caches.delete(k); log('deleted ' + k + '=' + ok); }
+    log('DONE - reload app now');
+  } catch(e) { log('ERR ' + e); }
+})();
 </script>
 </body></html>
