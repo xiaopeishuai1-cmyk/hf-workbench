@@ -3,7 +3,7 @@
  * 避免离线缓存过期的人员、签证、行程数据。
  * 升级缓存：改下面的 CACHE 版本号即可（例如 v1 -> v2）。
  */
-const CACHE = 'hf-shell-supa-v2';
+const CACHE = 'hf-shell-supa-v3';
 const SHELL = [
   './',
   './index.html',
@@ -62,17 +62,14 @@ self.addEventListener('fetch', function (e) {
     return;
   }
 
-  // 同源静态资源：缓存优先 + 后台更新（stale-while-revalidate）
+  // 同源静态资源：网络优先，成功即更新缓存；断网回退缓存
   e.respondWith(
-    caches.match(req).then(function (hit) {
-      var net = fetch(req).then(function (res) {
-        if (res && res.ok && res.type === 'basic') {
-          var copy = res.clone();
-          caches.open(CACHE).then(function (c) { c.put(req, copy); });
-        }
-        return res;
-      }).catch(function () { return hit; });
-      return hit || net;
-    })
+    fetch(req).then(function (res) {
+      if (res && res.ok && res.type === 'basic') {
+        var copy = res.clone();
+        caches.open(CACHE).then(function (c) { c.put(req, copy); });
+      }
+      return res;
+    }).catch(function () { return caches.match(req); })
   );
 });
