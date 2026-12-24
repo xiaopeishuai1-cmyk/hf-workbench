@@ -1,18 +1,34 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>diag3</title></head><body>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>diag4</title></head><body>
 <pre id="out">checking...</pre>
 <script>
 var out = document.getElementById('out');
 function log(s){ out.textContent += '\n' + s; }
 (async function(){
   try {
-    var r = await fetch('./?nocache=' + Date.now(), {cache:'no-store'});
-    var html = await r.text();
-    var m = html.match(/<script[^>]*src="[^"]+"[^>]*>/g) || [];
-    log('SCRIPTS=' + JSON.stringify(m));
-    log('HAS supa2=' + (html.indexOf('supa2') >= 0));
     var cr = await fetch('./config.js?v=supa2&nc=' + Date.now(), {cache:'no-store'});
-    log('CONFIG=' + (await cr.text()).replace(/\s+/g,' ').slice(0,200));
+    log('CONFIG hasSupa=' + ((await cr.text()).indexOf('supaUrl') >= 0));
+    var vr = await fetch('./vendor/cloudbase.full.js?v=supa2&nc=' + Date.now(), {cache:'no-store'});
+    var vt = await vr.text();
+    log('COMPAT len=' + vt.length + ' isCompat=' + (vt.indexOf('Supabase 兼容适配层') >= 0));
+    var sr = await fetch('./sw.js?nc=' + Date.now(), {cache:'no-store'});
+    var st = await sr.text();
+    log('SW cache=' + (st.match(/CACHE = '([^']+)'/) || [])[1]);
     log('SW controller=' + (navigator.serviceWorker.controller ? navigator.serviceWorker.controller.scriptURL : 'none'));
+    // load main app in iframe, then inspect its runtime
+    var f = document.createElement('iframe');
+    f.style.cssText = 'width:100px;height:100px;border:1px solid #ccc';
+    document.body.appendChild(f);
+    f.src = './?iframecheck=' + Date.now();
+    f.addEventListener('load', function(){
+      setTimeout(function(){
+        try {
+          var w = f.contentWindow;
+          log('IFRAME HF_CONFIG=' + JSON.stringify(w.HF_CONFIG));
+          log('IFRAME HF=' + (w.HF ? 'OK' : 'MISSING') + ' bootErr=' + w.HF_BOOT_ERROR);
+          log('IFRAME cloudbase=' + (w.cloudbase ? 'OK' : 'MISSING'));
+        } catch(e){ log('IFRAME err ' + e); }
+      }, 800);
+    });
   } catch(e) { log('ERR ' + e); }
 })();
 </script>
