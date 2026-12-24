@@ -1,17 +1,18 @@
-<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>cleanup</title></head><body>
-<pre id="out">cleaning...</pre>
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><title>diag3</title></head><body>
+<pre id="out">checking...</pre>
 <script>
 var out = document.getElementById('out');
 function log(s){ out.textContent += '\n' + s; }
 (async function(){
   try {
-    var regs = await navigator.serviceWorker.getRegistrations();
-    log('SW registrations=' + regs.length);
-    for (var r of regs) { await r.unregister(); log('unregistered ' + r.scope); }
-    var keys = await caches.keys();
-    log('cache keys=' + JSON.stringify(keys));
-    for (var k of keys) { var ok = await caches.delete(k); log('deleted ' + k + '=' + ok); }
-    log('DONE - reload app now');
+    var r = await fetch('./?nocache=' + Date.now(), {cache:'no-store'});
+    var html = await r.text();
+    var m = html.match(/<script[^>]*src="[^"]+"[^>]*>/g) || [];
+    log('SCRIPTS=' + JSON.stringify(m));
+    log('HAS supa2=' + (html.indexOf('supa2') >= 0));
+    var cr = await fetch('./config.js?v=supa2&nc=' + Date.now(), {cache:'no-store'});
+    log('CONFIG=' + (await cr.text()).replace(/\s+/g,' ').slice(0,200));
+    log('SW controller=' + (navigator.serviceWorker.controller ? navigator.serviceWorker.controller.scriptURL : 'none'));
   } catch(e) { log('ERR ' + e); }
 })();
 </script>
