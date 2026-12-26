@@ -105,7 +105,8 @@
       '月份': 'month', '机长': 'captain_id',
       '英文名': 'name_en', '中文名': 'name_zh', '月薪': 'salary',
       '出勤明细': 'days', 'stay_home': 'stay_home', '日薪': 'per_day',
-      '项目名称': 'site', '备注': 'note', '日项目': 'day_projects'
+      '项目名称': 'site', '备注': 'note', '日项目': 'day_projects',
+      '移出考勤': 'excluded'
     },
     cap_projects: {
       '名称': 'name', '颜色': 'color', '排序': 'sort', '关联项目': 'project_id'
