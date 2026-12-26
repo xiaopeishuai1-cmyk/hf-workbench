@@ -117,6 +117,7 @@ main{padding:14px 0 30px}
 .todo-item.clickable:hover .todo-txt b{color:var(--primary-d)}
 .tag{font-size:11px;padding:2px 8px;border-radius:20px;background:var(--chip);color:var(--sub);white-space:nowrap}
 .tag.red{background:#fee2e2;color:var(--danger)} .tag.warn{background:#fef3c7;color:var(--warn)} .tag.ok{background:#d1fae5;color:var(--ok)}
+.tag.blue{background:#e0f2fe;color:#0369a1}
 .todo-txt{flex:1;min-width:0}
 .todo-txt b{font-weight:600}
 .todo-item.overdue .todo-txt b{color:var(--danger)}
@@ -521,7 +522,7 @@ tr:last-child td{border-bottom:0}
     </div>
     <button class="hsearch" type="button" data-act="open-search" aria-label="全局搜索（Ctrl+K）">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
-      <span class="hs-txt">搜索 人员 / 证件 / 行程 / 项目 / 机长…</span>
+      <span class="hs-txt">搜索 人员 / 证件 / 行程 / 项目 / 印尼人…</span>
       <kbd>Ctrl K</kbd>
     </button>
     <span class="dot" id="syncDot" title="同步状态"></span>
@@ -583,8 +584,8 @@ tr:last-child td{border-bottom:0}
       </div>
       <div class="row" style="margin-bottom:10px">
         <button class="btn ghost sm subtab on" data-sub="prj" data-act="subtab">项目</button>
-        <button class="btn ghost sm subtab" data-sub="ppl" data-act="subtab">人员档案</button>
-        <button class="btn ghost sm subtab" data-sub="cap" data-act="subtab">印尼机长考勤</button>
+        <button class="btn ghost sm subtab" data-sub="ppl" data-act="subtab">中国人档案</button>
+        <button class="btn ghost sm subtab" data-sub="cap" data-act="subtab">印尼人档案</button>
         <button class="btn ghost sm subtab" data-sub="rel" data-act="subtab">项目关系</button>
         <button class="btn ghost sm subtab" data-sub="lr" data-act="subtab">借款与休息</button>
       </div>
@@ -607,22 +608,25 @@ tr:last-child td{border-bottom:0}
         </div>
         <div class="tbl-wrap"><table id="tblPpl"></table></div>
       </div>
-      <!-- 印尼机长考勤 -->
+      <!-- 印尼人档案 -->
       <div id="sub-cap" class="subview" style="display:none">
         <div class="row" style="justify-content:space-between;margin-bottom:6px;gap:8px;align-items:center">
           <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap">
             <b style="font-size:14px">项目</b>
-            <span class="sub" id="capPrjHint" style="margin:0">每个项目不同颜色 · 点项目筛选下方机长与考勤表 · 一位机长可同时挂多个项目</span>
+            <span class="sub" id="capPrjHint" style="margin:0">每个项目不同颜色 · 点项目筛选下方人员与考勤表 · 一位印尼人可同时挂多个项目</span>
           </div>
           <button class="btn ghost sm" data-act="new-capproj">＋ 新增项目</button>
         </div>
         <div class="cap-projbar" id="capProjBar"></div>
         <div class="row" style="justify-content:space-between;margin:12px 0 8px;gap:8px">
           <div class="row" style="gap:8px;align-items:center">
-            <b style="font-size:14px">机长档案</b>
+            <b style="font-size:14px">印尼人名单</b>
             <span class="sub" id="capRosterCount" style="margin:0"></span>
           </div>
-          <button class="btn sm" data-act="new-captain">新增机长</button>
+          <button class="btn sm" data-act="new-captain">新增印尼人</button>
+        </div>
+        <div class="filters" style="margin:0 0 8px">
+          <select id="fCapType" style="flex:0 1 190px;width:auto" aria-label="按类型筛选"><option value="">全部类型</option><option>正式机长</option><option>临时机长</option><option>长期小工</option><option>翻译</option></select>
         </div>
         <div class="tbl-wrap" style="margin-bottom:14px"><table id="tblCap"></table></div>
         <div class="row" style="justify-content:space-between;margin:10px 0 6px;gap:8px">
@@ -640,7 +644,7 @@ tr:last-child td{border-bottom:0}
         <div class="hint" id="capPeriodHint" style="margin:0 0 8px"></div>
         <div class="cap-paintbar" id="capPaintBar"></div>
         <div class="tbl-wrap cap-att-wrap"><table id="tblCapAtt"></table></div>
-        <div class="hint">考勤周期为每月 26 日至次月 25 日，每月一份（所选月份为工资发放月份，例如 12 月 = 11/26 至 12/25）。日期格单击循环切换：空白＝正常出勤 → 1＝请假 1 天 → ½＝请假半天；<b>按住鼠标/手指在日期格上拖动可批量拉选</b>（矩形范围，按起点当前状态统一切换）。日期格也可按项目上色：选「项目颜色」模式后点一个项目颜色，在日期格上单击/拖动即可把当天标记为该项目（再点同色清除），上色不请假、不改变工资计算；机长行显示所属项目颜色标签，导出的 Excel 也带「项目」列，并把上色日期格填上对应项目颜色。</div>
+        <div class="hint">考勤周期为每月 26 日至次月 25 日，每月一份（所选月份为工资发放月份，例如 12 月 = 11/26 至 12/25）。日期格单击循环切换：空白＝正常出勤 → 1＝请假 1 天 → ½＝请假半天；<b>按住鼠标/手指在日期格上拖动可批量拉选</b>（矩形范围，按起点当前状态统一切换）。日期格也可按项目上色：选「项目颜色」模式后点一个项目颜色，在日期格上单击/拖动即可把当天标记为该项目（再点同色清除），上色不请假、不改变工资计算；人员行显示所属项目颜色标签，导出的 Excel 也带「项目」列，并把上色日期格填上对应项目颜色。</div>
       </div>
       <!-- 关系 -->
       <div id="sub-rel" class="subview" style="display:none">
@@ -790,7 +794,7 @@ tr:last-child td{border-bottom:0}
       <button type="button" class="sov-esc" data-act="search-close">Esc</button>
     </div>
     <div class="sov-body" id="searchResults"></div>
-    <div class="sov-foot"><span>↑↓ 选择 · Enter 打开 · Esc 关闭</span><span>人员 · 证件 · 行程 · 项目 · 项目关系 · 借款休息 · 印尼机长</span></div>
+    <div class="sov-foot"><span>↑↓ 选择 · Enter 打开 · Esc 关闭</span><span>人员 · 证件 · 行程 · 项目 · 项目关系 · 借款休息 · 印尼人</span></div>
   </div>
 </div>
 
@@ -843,7 +847,8 @@ var state = {
   modal: null,      // {kind, id, table}
   capMonth: '',     // 印尼机长考勤：当前结算月份 YYYY-MM
   capSite: '',      // 考勤表导出标题里的项目名称（如 南山）
-  capPrjFilter: '', // 考勤页顶部选中的项目筛选（cap_projects.id，空=全部）
+  capPrjFilter: '', // 印尼人档案页顶部选中的项目筛选（cap_projects.id，空=全部）
+  capTypeFilter: '', // 印尼人档案页选中的员工类型筛选（正式机长/临时机长/长期小工/翻译，空=全部）
   capPaintMode: 'leave', // 日期格操作模式：leave=请假登记；color=按项目颜色上色
   capPaintPrj: '',  // color 模式下当前选中的项目 id（空=清除颜色）
   capDraft: null,   // 当前月份考勤编辑草稿
@@ -1641,6 +1646,16 @@ function capHasPrj(cap,pid){
   if(!pid) return true;
   return capPrjIdsOf(cap).indexOf(String(pid))>=0;
 }
+// 印尼人档案：员工类型 4 选 1（正式机长 / 临时机长 / 长期小工 / 翻译）；兼容历史值：正式员工→正式机长，临时员工→临时机长
+var CAP_TYPES=['正式机长','临时机长','长期小工','翻译'];
+function capNormType(t){
+  t=String(t==null?'':t).trim();
+  if(t==='正式员工') return '正式机长';
+  if(t==='临时员工') return '临时机长';
+  return CAP_TYPES.indexOf(t)>=0?t:'正式机长';
+}
+function capTypeOf(c){ return capNormType(c&&c['员工类型']); }
+function capTypeTagCls(t){ return t==='正式机长'?'ok':t==='临时机长'?'warn':t==='翻译'?'blue':''; }
 function capRosterRows(){
   return (state.data.captains||[]).slice().sort(function(a,b){ return Number(a.__id)-Number(b.__id); });
 }
@@ -1733,24 +1748,27 @@ function renderCaptains(){
   var tbl=$('tblCap'); if(!tbl) return;
   var all=capRosterRows(), rows=capFilterRows(all);
   var fprj=state.capPrjFilter?capPrjById(state.capPrjFilter):null;
-  if($('capRosterCount')) $('capRosterCount').textContent=(fprj?('项目「'+fprj['名称']+'」 '):'')+'共 '+rows.length+' 人'+(fprj?('（全部 '+all.length+' 人）'):'');
+  var ftype=state.capTypeFilter||'';
+  if(ftype) rows=rows.filter(function(c){ return capTypeOf(c)===ftype; });
+  if($('fCapType') && $('fCapType').value!==ftype) $('fCapType').value=ftype;
+  if($('capRosterCount')) $('capRosterCount').textContent=(fprj?('项目「'+fprj['名称']+'」 '):'')+(ftype?('类型「'+ftype+'」 '):'')+'共 '+rows.length+' 人'+((fprj||ftype)?('（全部 '+all.length+' 人）'):'');
   var addBtn=document.querySelector('[data-act="new-captain"]');
   if(addBtn) addBtn.style.display=canWriteCore()?'':'none';
   var h='<thead><tr><th>序号</th><th>英文名</th><th>中文名</th><th>所属项目</th><th>员工类型</th><th>身份证号</th><th>月薪（Rp/月）</th><th>手机</th><th>状态</th><th>照片</th><th>身份证照片</th><th>操作</th></tr></thead><tbody>';
-  if(!rows.length) h+='<tr><td colspan="12"><div class="empty"><b>'+(fprj?'该项目下还没有机长':'还没有印尼机长档案')+'</b>点「新增机长」建档，可勾选多个所属项目，并上传照片和身份证</div></td></tr>';
+  if(!rows.length) h+='<tr><td colspan="12"><div class="empty"><b>'+(fprj||ftype?'当前筛选下没有印尼人':(all.length?'没有符合条件的印尼人':'还没有印尼人档案'))+'</b>点「新增印尼人」建档，可勾选多个所属项目，并上传照片和身份证</div></td></tr>';
   rows.forEach(function(c,i){
     var shots='<div class="tbl-thumbs">';
-    if(c['照片']) shots+='<button type="button" data-act="view-photo" data-path="'+esc(c['照片'])+'" data-title="'+esc((c['英文名']||'机长')+' · 照片')+'">照片</button>';
+    if(c['照片']) shots+='<button type="button" data-act="view-photo" data-path="'+esc(c['照片'])+'" data-title="'+esc((c['英文名']||'印尼人')+' · 照片')+'">照片</button>';
     else shots+='<span class="none">未上传</span>';
-    if(c['身份证照片']) shots+='<button type="button" data-act="view-photo" data-path="'+esc(c['身份证照片'])+'" data-title="'+esc((c['英文名']||'机长')+' · 身份证')+'">身份证</button>';
+    if(c['身份证照片']) shots+='<button type="button" data-act="view-photo" data-path="'+esc(c['身份证照片'])+'" data-title="'+esc((c['英文名']||'印尼人')+' · 身份证')+'">身份证</button>';
     else shots+='<span class="none">未上传</span>';
     shots+='</div>';
     var sal=Number(c['月薪'])||0;
-    var empType=(c['员工类型']==='临时员工')?'临时员工':'正式员工';
-    var nameCls=(empType==='临时员工')?' is-temp':'';
+    var empType=capTypeOf(c);
+    var nameCls=(empType==='正式机长')?'':' is-temp';
     h+='<tr data-cap-id="'+esc(c.__id)+'"><td>'+(i+1)+'</td><td><b class="cap-name-en'+nameCls+'">'+esc(c['英文名']||'')+'</b></td><td class="cap-name-zh'+nameCls+'">'+esc(c['中文名']||'')+'</td>'+
       '<td class="cap-prjcell">'+capPrjChipsHTML(c)+'</td>'+
-      '<td><span class="tag '+(empType==='正式员工'?'ok':'warn')+' cap-emp-type">'+esc(empType)+'</span></td>'+
+      '<td><span class="tag '+capTypeTagCls(empType)+' cap-emp-type">'+esc(empType)+'</span></td>'+
       '<td class="cap-idno">'+esc(c['身份证号']||'—')+'</td>'+
       '<td>'+(sal?'Rp '+sal.toLocaleString('en-US'):'—')+'</td><td>'+esc(c['手机']||'—')+'</td>'+
       '<td><span class="tag '+(c['状态']==='在职'?'ok':'')+'">'+esc(c['状态']||'在职')+'</span></td>'+
@@ -1807,7 +1825,7 @@ function renderCapAttendance(){
     '<th>gaji perhari<span class="thsub">日薪</span></th><th>Total<span class="thsub">合计</span></th><th>扣款<span class="thsub">月薪-应发</span></th></tr></thead><tbody>';
   var cols=4+p.days.length+9;
   if(!act.length){
-    h+='<tr><td colspan="'+cols+'"><div class="empty"><b>'+(state.capPrjFilter?'当前项目下没有在岗机长':'还没有在岗机长')+'</b>先在上方「机长档案」新增机长并勾选项目，再填写考勤</div></td></tr>';
+    h+='<tr><td colspan="'+cols+'"><div class="empty"><b>'+(state.capPrjFilter?'当前项目下没有在岗人员':'还没有在岗人员')+'</b>先在上方「印尼人名单」新增人员并勾选项目，再填写考勤</div></td></tr>';
   }
   var totGaji=0, totIzin=0, totSal=0;
   act.forEach(function(c,i){
@@ -1825,7 +1843,7 @@ function renderCapAttendance(){
     var deduct=sal-gaji;
     totGaji+=gaji; totIzin+=izin; totSal+=sal;
     var ids=capPrjIdsOf(c), rowColor=ids.length?capPrjColor(ids[0]):'transparent';
-    var nameCls=(c['员工类型']==='临时员工')?' is-temp':'';
+    var nameCls=(capTypeOf(c)==='正式机长')?'':' is-temp';
     h+='<tr data-cap-cid="'+esc(k)+'" data-row="'+i+'" style="--cap-color:'+esc(rowColor)+'"><td>'+(i+1)+'</td><td class="cap-name-en'+nameCls+'">'+esc(c['英文名']||'')+'</td><td class="cap-name-zh'+nameCls+'">'+esc(c['中文名']||'')+'</td>'+
       '<td class="cap-prjcell">'+capPrjChipsHTML(c)+'</td>';
     var writable=canWriteCore();
@@ -1953,7 +1971,7 @@ function certRows(){
         out.push({__id:'syn-'+p.__id+'-pp',__syn:1,'人员编号':pid,'人员姓名':p['姓名'],
           '证件类型':'护照','证件号码':p['护照号']||'','签发日期':p['护照签发日期']||'',
           '到期日期':p['护照到期日期']||'','状态':'有效',
-          '证件照片':p['护照照片']||'','证件照片名':p['护照照片名']||'','备注':'人员档案同步'});
+          '证件照片':p['护照照片']||'','证件照片名':p['护照照片名']||'','备注':'中国人档案同步'});
       }
     }
     if(p['签证号码']||p['签证到期日期']||p['签证照片']){
@@ -1963,7 +1981,7 @@ function certRows(){
         out.push({__id:'syn-'+p.__id+'-visa',__syn:1,'人员编号':pid,'人员姓名':p['姓名'],
           '证件类型':p['签证类型']||'签证','证件号码':p['签证号码']||'','签发日期':p['签证签发日期']||'',
           '到期日期':p['签证到期日期']||'','状态':p['签证状态']||'有效',
-          '证件照片':p['签证照片']||'','证件照片名':p['签证照片名']||'','备注':'人员档案同步'});
+          '证件照片':p['签证照片']||'','证件照片名':p['签证照片名']||'','备注':'中国人档案同步'});
       }
     }
   });
@@ -2036,7 +2054,7 @@ function renderCerts(){
     }
     var op;
     if(c.__syn){
-      op=renew+'<span class="sub">人员档案同步</span>';
+      op=renew+'<span class="sub">中国人档案同步</span>';
     }else{
       op=(canWriteCore()?renew+'<button class="btn ghost sm" data-act="edit-cert" data-id="'+c.__id+'">编辑</button> <button class="btn danger sm" data-act="del-rec" data-table="certs" data-id="'+c.__id+'">删</button>':'<span class="sub">只读</span>');
     }
@@ -2564,7 +2582,7 @@ function openModal(kind,id,preset){
     var cnext=cpal.filter(function(c){ return !cused[c]; })[0]||cpal[(state.data.cap_projects||[]).length%cpal.length];
     rec={'颜色':cnext};
   }
-  if(!rec) rec=(kind==='new-person')?{'人员编号':nextPersonCode(),'人员类别':'中国员工','在职状态':'在职'}:(kind==='new-lr')?{'类型':'借款'}:(kind==='new-captain')?{'状态':'在职','员工类型':'正式员工'}:{};
+  if(!rec) rec=(kind==='new-person')?{'人员编号':nextPersonCode(),'人员类别':'中国员工','在职状态':'在职'}:(kind==='new-lr')?{'类型':'借款'}:(kind==='new-captain')?{'状态':'在职','员工类型':'正式机长'}:{};
   // 行程：从行内「＋」或弹窗内「再登记一次」进入时，预填同一位员工/项目
   if(table==='trips'&&preset){
     if(preset.person) rec['人员编号']=preset.person;
@@ -2575,7 +2593,7 @@ function openModal(kind,id,preset){
   }
   state.modal={kind:kind,id:id,table:table,rec:rec};
   var title=(id?'编辑':'新增')+({
-    projects:'项目',people:'人员',project_members:'项目关系',certs:'证件',trips:'行程',loan_rest:'借款与休息',idn_captains:'机长',cap_projects:'项目'
+    projects:'项目',people:'人员',project_members:'项目关系',certs:'证件',trips:'行程',loan_rest:'借款与休息',idn_captains:'印尼人',cap_projects:'项目'
   }[table]);
   if(table==='trips'){
     var pn=personById(rec['人员编号']);
@@ -2843,7 +2861,7 @@ function managerOptions(cur){
   var opts=(state.data.people||[]).map(function(p){ return {v:p['姓名'],t:p['人员编号']+' '+p['姓名']}; });
   var has=false;
   opts.forEach(function(o){ if(String(o.v)===String(cur||'')) has=true; });
-  if(cur&&!has) opts.unshift({v:cur,t:cur+'（人员档案未匹配）'});
+  if(cur&&!has) opts.unshift({v:cur,t:cur+'（中国人档案未匹配）'});
   return opts;
 }
 // 行程里的项目下拉：该员工在岗的项目排前面并打 ★，方便「跟着人走」
@@ -2901,7 +2919,7 @@ function formHTML(table,rec){
     return g+
       fld('项目编号 *','项目编号',rec['项目编号'])+fld('项目名称 *','项目名称',rec['项目名称'])+
       fld('项目地点','项目地点',rec['项目地点'])+fld('负责人','负责人',rec['负责人'],'select',managerOptions(rec['负责人']))+
-      '<div class="hint" style="grid-column:1/-1;margin:-2px 0 4px">负责人从「人员档案」里选：保存后自动把该人加入本项目关系（在岗，岗位＝他档案里的岗位；档案没填岗位时补「项目负责人」）。同一个项目可有多人，同一个人也可同时挂多个项目。</div>'+
+      '<div class="hint" style="grid-column:1/-1;margin:-2px 0 4px">负责人从「中国人档案」里选：保存后自动把该人加入本项目关系（在岗，岗位＝他档案里的岗位；档案没填岗位时补「项目负责人」）。同一个项目可有多人，同一个人也可同时挂多个项目。</div>'+
       fld('状态','状态',rec['状态']||'准备中','select',['准备中','进行中','已结束'])+
       fld('备注','备注',rec['备注'])+e;
   }
@@ -2947,7 +2965,7 @@ function formHTML(table,rec){
       fld('结束日期','结束日期',rec['结束日期'],'date')+
       fld('项目内部门班组','项目内部门班组',rec['项目内部门班组'])+
       fld('岗位','岗位',relJob,'select',JOB_TITLES)+
-      '<div class="hint" style="grid-column:1/-1;margin:-2px 0 4px">岗位与「人员档案」是同一个属性：这里改了会同步改档案，档案里改了这里也跟着变，两边永远一致。项目负责人属于项目上的任命，在「项目」里维护。</div>'+
+      '<div class="hint" style="grid-column:1/-1;margin:-2px 0 4px">岗位与「中国人档案」是同一个属性：这里改了会同步改档案，档案里改了这里也跟着变，两边永远一致。项目负责人属于项目上的任命，在「项目」里维护。</div>'+
       fld('参与状态','参与状态',rec['参与状态']||'在岗','select',['在岗','离岗','结束'])+
       fld('备注','备注',rec['备注'])+e;
   }
@@ -2992,14 +3010,14 @@ function formHTML(table,rec){
       fld('关联项目档案','关联项目',linkCur,'select',linkOpts)+
       fld('项目颜色','颜色',curCol,'select',cpal2.map(function(x){return {v:x[0],t:x[1]+'  '+x[0]};}))+
       '<div class="cap-color-preview" style="grid-column:1/-1"><span>当前颜色预览：</span><i id="capColorPrev" style="background:'+esc(curCol)+'"></i><span id="capColorPrevTxt">'+esc(curCol)+'</span></div>'+
-      '<div class="hint" style="grid-column:1/-1">关联项目档案后：在「项目」里改项目名称，这里会自动跟着变；在这里改名称，项目档案也会同步改，项目关系/行程/借款里的项目名称一起更新。每个项目用不同颜色区分：显示在考勤页顶部项目条、机长档案「所属项目」以及考勤表每行的项目标签。一位机长可在「编辑机长」里同时勾选多个项目。</div>'+e;
+      '<div class="hint" style="grid-column:1/-1">关联项目档案后：在「项目」里改项目名称，这里会自动跟着变；在这里改名称，项目档案也会同步改，项目关系/行程/借款里的项目名称一起更新。每个项目用不同颜色区分：显示在印尼人档案顶部项目条、印尼人名单「所属项目」以及考勤表每行的项目标签。一位印尼人可在「编辑印尼人」里同时勾选多个项目。</div>'+e;
   }
   if(table==='idn_captains'){
     return g+
-      '<div class="divider-title">机长基本信息</div>'+
+      '<div class="divider-title">基本信息</div>'+
       fld('英文名 *','英文名',rec['英文名'])+
       fld('中文名','中文名',rec['中文名'])+
-      fld('员工类型 *','员工类型',rec['员工类型']||'正式员工','select',['正式员工','临时员工'])+
+      fld('员工类型 *','员工类型',capNormType(rec['员工类型']),'select',CAP_TYPES)+
       fld('身份证号（NIK）','身份证号',rec['身份证号'],'text')+
       fld('月薪（印尼盾 Rp/月）*','月薪',rec['月薪']!=null&&rec['月薪']!==''?Number(rec['月薪']).toLocaleString('en-US'):'','text')+
       fld('手机','手机',rec['手机'],'tel')+
@@ -3007,9 +3025,9 @@ function formHTML(table,rec){
       fld('备注','备注',rec['备注'])+
       '<div class="divider-title">所属项目（可多选，按项目颜色区分）</div>'+
       '<div style="grid-column:1/-1">'+capProjectPickerHTML(rec)+'</div>'+
-      '<div class="hint" style="grid-column:1/-1;margin:6px 0 2px">一位机长可同时挂多个项目：勾选后保存，考勤表每行会显示对应颜色的项目标签，顶部点项目可筛选；导出的 Excel 也会带「项目」列。还没项目请先到考勤页顶部「＋ 新增项目」。</div>'+
+      '<div class="hint" style="grid-column:1/-1;margin:6px 0 2px">一位印尼人可同时挂多个项目：勾选后保存，考勤表每行会显示对应颜色的项目标签，顶部点项目可筛选；导出的 Excel 也会带「项目」列。还没项目请先到页面上方「＋ 新增项目」。</div>'+
       '<div class="divider-title">照片与身份证（可随时重新上传替换）</div>'+
-      photoField('机长照片','照片',rec['照片'],rec['照片名'],'captainPhoto')+
+      photoField('本人照片','照片',rec['照片'],rec['照片名'],'captainPhoto')+
       photoField('身份证照片','身份证照片',rec['身份证照片'],rec['身份证照片名'],'captainId')+
       '<div class="hint" style="grid-column:1/-1">照片和身份证图片直接上传到云端，点缩略图可查看大图；重新上传保存后旧图片自动删除。考勤表按此处的英文名、中文名和月薪自动带出。</div>'+e;
   }
@@ -3576,14 +3594,14 @@ function saveModal(){
   }else if(table==='idn_captains'){
     var capSal=String(v['月薪']||'').replace(/[^\d.]/g,'');
     var capIdNo=String(v['身份证号']||'').replace(/\s+/g,'');
-    var capType=v['员工类型']==='临时员工'?'临时员工':'正式员工';
+    var capType=capNormType(v['员工类型']);
     var capPrjs=checkedCapProjectIds();
     props={'英文名':String(v['英文名']||'').trim(),'中文名':String(v['中文名']||'').trim(),
       '员工类型':capType,'身份证号':capIdNo,
       '月薪':capSal===''?null:Number(capSal),'手机':v['手机'],'状态':v['状态']||'在职','备注':v['备注'],
       '所属项目':JSON.stringify(capPrjs),
       '照片':v['照片'],'照片名':v['照片名'],'身份证照片':v['身份证照片'],'身份证照片名':v['身份证照片名']};
-    if(!props['英文名']){ toast('请填写机长英文名'); return; }
+    if(!props['英文名']){ toast('请填写英文名'); return; }
     if(capIdNo && !/^\d{16}$/.test(capIdNo)){ toast('身份证号（NIK）应为 16 位数字'); return; }
     if(capSal===''||isNaN(Number(capSal))||Number(capSal)<=0){ toast('请填写正确的月薪'); return; }
     props['月薪']=Number(capSal);
@@ -3933,7 +3951,7 @@ function capXlsxStyles(prjColors){
     '<xf numFmtId="0" fontId="2" fillId="0" borderId="1" xfId="0" applyFont="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>',
     '<xf numFmtId="165" fontId="2" fillId="3" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>',
     '<xf numFmtId="0" fontId="2" fillId="3" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>',
-    // 17：黑字左对齐（临时员工英文名，与正式员工红字 4 对应）
+    // 17：黑字左对齐（非正式机长英文名，与正式机长红字 4 对应）
     '<xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center"/></xf>'
   ];
   // 日期格按项目上色：为每个项目颜色追加一个填充 + 居中边框样式（样式索引从 18 起）
@@ -4044,8 +4062,8 @@ function buildCapXlsx(month, site, act, draft, p){
     var dr=draft.byCid[cid]||{days:{},salary:Number(c['月薪'])||0,stayHome:''};
     var izin=0;
     var prjTxt=(typeof capPrjNamesOf==='function'?capPrjNamesOf(c).join(' / '):'');
-    // 名字颜色：正式员工红色（样式 4/5），临时员工黑色（样式 17/6）
-    var isTempEmp=(c['员工类型']==='临时员工');
+    // 名字颜色：正式机长红色（样式 4/5），其余类型（临时机长/长期小工/翻译）黑色（样式 17/6）
+    var isTempEmp=(capTypeOf(c)!=='正式机长');
     var rowXml='<row r="'+r+'" ht="20" customHeight="1">'+
       capXCellNum('B'+r,i+1,6)+capXCellStr('C'+r,c['英文名']||'',isTempEmp?17:4)+capXCellStr('D'+r,c['中文名']||'',isTempEmp?6:5)+
       capXCellStr('E'+r,prjTxt,6);
@@ -4170,7 +4188,7 @@ function exportCapXlsx(){
   if(!p){ toast('请选择考勤月份'); return; }
   var d=capEnsureDraft();
   var act=capVisibleList(month);
-  if(!act.length){ toast('还没有可导出的机长（请检查项目筛选）'); return; }
+  if(!act.length){ toast('还没有可导出的人员（请检查项目筛选）'); return; }
   capFlushSaves();
   var fid=state.capPrjFilter, fprj=fid?capPrjById(fid):null;
   var site='';
@@ -5738,7 +5756,7 @@ function renderReport(){
   var sheet=$('reportSheet'); if(!sheet) return;
   if(!pid){
     sheet.innerHTML=ps.length
-      ? '<div class="empty"><b>暂无可汇总的人员</b>请先在人员档案中登记中国员工</div>'
+      ? '<div class="empty"><b>暂无可汇总的人员</b>请先在中国人档案中登记中国员工</div>'
       : '<div class="empty"><b>'+esc(year)+' 年暂无中国员工的行程记录</b>可切换年度，或先登记该年度的出入境行程</div>';
     state.reportPhotoStatus=[]; state.reportImages=Promise.resolve([]); updateReportReady(); return;
   }
@@ -6033,7 +6051,7 @@ function sovCollect(terms){
     list.push({kind:'person',id:p.__id,kw:p['人员编号']||p['姓名'],title:p['姓名']||'',
       sub:sovJoin([p['人员编号'],p['职务'],p['部门'],p['人员类别'],p['在职状态'],p['护照号'],p['签证号码'],p['姓名拼音'],p['手机'],p['备注']])});
   });
-  add('人员档案','人员',list);
+  add('中国人档案','人员',list);
 
   // 项目
   list=[];
@@ -6086,15 +6104,16 @@ function sovCollect(terms){
   });
   add('借款与休息','借款',list);
 
-  // 印尼机长
+  // 印尼人（含正式/临时机长、长期小工、翻译）
   list=[];
   (d.captains||[]).forEach(function(c){
-    var hay=sovNorm([c['英文名'],c['中文名'],c['身份证号'],c['手机'],c['备注'],c['员工类型'],c['状态']].join(' '));
+    var ctype=capTypeOf(c);
+    var hay=sovNorm([c['英文名'],c['中文名'],c['身份证号'],c['手机'],c['备注'],ctype,c['员工类型'],c['状态']].join(' '));
     if(!sovHit(hay,terms)) return;
     list.push({kind:'captain',id:c.__id,title:(c['英文名']||'')+(c['中文名']?(' · '+c['中文名']):''),
-      sub:sovJoin([c['员工类型'],c['状态'],c['身份证号']?('身份证 '+c['身份证号']):'',c['手机'],c['备注']])});
+      sub:sovJoin([ctype,c['状态'],c['身份证号']?('身份证 '+c['身份证号']):'',c['手机'],c['备注']])});
   });
-  add('印尼机长','机长',list);
+  add('印尼人档案','印尼人',list);
 
   return cats;
 }
@@ -6103,7 +6122,7 @@ function sovRender(q){
   var terms=sovTerms(q);
   SOV_ITEMS=[]; SOV_ACTIVE=-1;
   if(!terms.length){
-    box.innerHTML='<div class="sov-empty"><b>全局搜索</b>输入关键词，一次搜遍人员、证件、行程、项目、项目关系、借款与休息、印尼机长<br>可用姓名、编号、护照号、签证号、航班号、项目名、证件号、手机号</div>';
+    box.innerHTML='<div class="sov-empty"><b>全局搜索</b>输入关键词，一次搜遍中国人档案、证件、行程、项目、项目关系、借款与休息、印尼人档案<br>可用姓名、编号、护照号、签证号、航班号、项目名、证件号、手机号</div>';
     return;
   }
   var cats=sovCollect(terms), total=0, html='';
@@ -6188,7 +6207,7 @@ function sovGoto(it){
     scrollToId('tblLR'); sovFlash('tblLR','tr[data-lrid="'+qq(it.id)+'"]');
   } else if(it.kind==='captain'){
     switchView('projects'); switchSub('cap');
-    state.capPrjFilter=''; renderCaptains();
+    state.capPrjFilter=''; state.capTypeFilter=''; if($('fCapType')) $('fCapType').value=''; renderCaptains();
     scrollToId('tblCap'); sovFlash('tblCap','tr[data-cap-id="'+qq(it.id)+'"]');
   }
 }
@@ -6523,6 +6542,10 @@ document.addEventListener('click',function(e){
   node.addEventListener('input',handler);
   node.addEventListener('change',handler);
 });
+// 印尼人档案：按员工类型筛选（正式机长 / 临时机长 / 长期小工 / 翻译）
+if($('fCapType')){
+  $('fCapType').addEventListener('change',function(){ state.capTypeFilter=this.value; renderCaptains(); });
+}
 // 印尼机长考勤：月份切换（先落盘再换月，避免丢考勤）
 if($('capMonth')){
   $('capMonth').addEventListener('change',function(){
