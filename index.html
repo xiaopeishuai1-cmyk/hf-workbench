@@ -34,6 +34,44 @@ header{position:sticky;top:0;z-index:50;background:linear-gradient(135deg,#0f766
 .dot.on{background:#6ee7b7;box-shadow:0 0 0 3px rgba(110,231,183,.2)} .dot.sync{background:#fcd34d}
 .hbtn{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.12);border-radius:10px;padding:7px 12px;font-size:13px;cursor:pointer;color:#fff;white-space:nowrap;min-height:38px;font-weight:600}
 .hbtn:hover{background:rgba(255,255,255,.22)}
+/* 全局搜索：头部醒目搜索框 + 搜索浮层 */
+.hsearch{display:flex;align-items:center;gap:8px;height:38px;flex:0 1 350px;min-width:210px;border:0;border-radius:10px;padding:0 10px 0 12px;background:rgba(255,255,255,.97);color:#64748b;font-size:13px;font-weight:600;cursor:pointer;text-align:left;box-shadow:0 1px 3px rgba(0,0,0,.12);transition:.15s;font-family:inherit}
+.hsearch:hover{background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.18)}
+.hsearch:focus-visible{outline:2px solid #99f6e4;outline-offset:2px}
+.hsearch svg{width:17px;height:17px;flex:none;color:#0f766e}
+.hsearch .hs-txt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hsearch kbd{flex:none;font-size:11px;font-weight:700;color:#94a3b8;border:1px solid #d7dee8;border-radius:5px;padding:2px 5px;background:#f8fafc;font-family:inherit}
+.sov{position:fixed;inset:0;z-index:180;background:rgba(15,23,42,.52);padding:8vh 14px 14px;display:none;justify-content:center;align-items:flex-start}
+.sov.show{display:flex}
+.sov-panel{width:100%;max-width:680px;max-height:84vh;background:var(--card);border-radius:16px;box-shadow:0 24px 70px rgba(15,23,42,.4);display:flex;flex-direction:column;overflow:hidden}
+.sov-bar{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);flex:none}
+.sov-bar>svg{width:21px;height:21px;flex:none;color:var(--primary)}
+#searchInput{flex:1;min-width:0;border:0;outline:0;font-size:16px;font-weight:600;color:var(--text);background:transparent;min-height:32px;padding:0;font-family:inherit}
+.sov-esc{flex:none;border:1px solid var(--line);background:#f8fafc;color:var(--sub);border-radius:7px;font-size:12px;padding:5px 8px;cursor:pointer;font-weight:700}
+.sov-body{flex:1;overflow-y:auto;padding:10px 10px 12px;-webkit-overflow-scrolling:touch}
+.sov-sec-t{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:1px;color:#94a3b8;padding:8px 8px 5px}
+.sov-sec-t i{font-style:normal;background:#eef2f7;color:#64748b;border-radius:999px;padding:1px 7px;font-size:11px}
+.sov-item{display:flex;align-items:flex-start;gap:10px;padding:9px 10px;border-radius:10px;cursor:pointer;border:1px solid transparent}
+.sov-item:hover,.sov-item.active{background:#f0fdfa;border-color:#99f6e4}
+.sov-item.active{box-shadow:inset 3px 0 0 var(--primary)}
+.sov-k{flex:none;margin-top:1px;font-size:11px;font-weight:800;color:var(--primary-d);background:var(--primary-l);border-radius:6px;padding:2px 6px;white-space:nowrap}
+.sov-mi{flex:1;min-width:0}
+.sov-t{font-size:14px;font-weight:700;line-height:1.4;word-break:break-all}
+.sov-d{font-size:12px;color:var(--sub);line-height:1.45;margin-top:1px;word-break:break-all}
+.sov-mark{background:#fde68a;color:#78350f;border-radius:3px;padding:0 1px}
+.sov-empty{text-align:center;padding:34px 16px;color:var(--sub);font-size:13.5px;line-height:1.9}
+.sov-empty b{display:block;font-size:15px;color:var(--text);margin-bottom:4px}
+.sov-more{font-size:12px;color:#94a3b8;padding:2px 10px 6px}
+.sov-foot{display:flex;gap:14px;justify-content:space-between;padding:8px 16px;border-top:1px solid var(--line);color:#94a3b8;font-size:12px;background:#fafcff;flex:none}
+@media(max-width:768px){
+  .hbar{height:auto;flex-wrap:wrap;padding-top:8px;padding-bottom:8px;row-gap:8px}
+  .brand{font-size:16px}
+  .hsearch{order:99;flex:1 1 100%;min-width:0;height:40px;font-size:14px}
+  .hsearch kbd{display:none}
+  .sov{padding:56px 10px 10px}
+  .sov-panel{max-height:86vh}
+  .sov-foot span:last-child{display:none}
+}
 /* tabs — 桌面：左侧竖排主菜单 */
 .shell{max-width:none;margin:0;padding:0 24px;display:flex;gap:20px;align-items:flex-start}
 header .wrap{max-width:none;padding:0 24px}
@@ -69,8 +107,8 @@ main{padding:14px 0 30px}
 .stat.act{cursor:pointer;transition:transform .12s,box-shadow .12s,border-color .12s}
 .stat.act:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(15,23,42,.10);border-color:var(--primary)}
 .stat.act:focus{outline:2px solid var(--primary);outline-offset:2px}
-#tblCert tr.hl,#tblTrip tr.hl,#tblRel tr.hl,#tblPpl tr.hl,#tblPrj tr.hl{background:#fff7ed;box-shadow:inset 3px 0 0 var(--danger)}
-#tblCert tr.hl td,#tblTrip tr.hl td,#tblRel tr.hl td,#tblPpl tr.hl td,#tblPrj tr.hl td{font-weight:600}
+#tblCert tr.hl,#tblTrip tr.hl,#tblRel tr.hl,#tblPpl tr.hl,#tblPrj tr.hl,#tblLR tr.hl,#tblCap tr.hl{background:#fff7ed;box-shadow:inset 3px 0 0 var(--danger)}
+#tblCert tr.hl td,#tblTrip tr.hl td,#tblRel tr.hl td,#tblPpl tr.hl td,#tblPrj tr.hl td,#tblLR tr.hl td,#tblCap tr.hl td{font-weight:600}
 /* todo */
 .todo-item{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line)}
 .todo-item:last-child{border-bottom:0}
@@ -481,6 +519,11 @@ tr:last-child td{border-bottom:0}
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6"/></svg>
       宏丰项目管理台
     </div>
+    <button class="hsearch" type="button" data-act="open-search" aria-label="全局搜索（Ctrl+K）">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <span class="hs-txt">搜索 人员 / 证件 / 行程 / 项目 / 机长…</span>
+      <kbd>Ctrl K</kbd>
+    </button>
     <span class="dot" id="syncDot" title="同步状态"></span>
     <button class="hbtn" data-act="export">导出备份</button>
     <button class="hbtn" id="accountBtn" data-act="account">账号</button>
@@ -737,6 +780,19 @@ tr:last-child td{border-bottom:0}
   </div>
 </div>
 </div><!-- /appMain -->
+
+<!-- 全局搜索浮层 -->
+<div class="sov" id="searchOv" aria-hidden="true">
+  <div class="sov-panel" role="dialog" aria-modal="true" aria-label="全局搜索">
+    <div class="sov-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="searchInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="输入姓名 / 编号 / 护照号 / 航班号 / 项目 / 证件号…">
+      <button type="button" class="sov-esc" data-act="search-close">Esc</button>
+    </div>
+    <div class="sov-body" id="searchResults"></div>
+    <div class="sov-foot"><span>↑↓ 选择 · Enter 打开 · Esc 关闭</span><span>人员 · 证件 · 行程 · 项目 · 项目关系 · 借款休息 · 印尼机长</span></div>
+  </div>
+</div>
 
 <!-- 弹窗 -->
 <div class="mask" id="mask">
@@ -1345,7 +1401,7 @@ function renderProjects(){
   var h='<thead><tr><th>项目编号</th><th>项目名称</th><th>地点</th><th>负责人</th><th>状态</th><th>备注</th><th>操作</th></tr></thead><tbody>';
   if(!rows.length){ h+='<tr><td colspan="7"><div class="empty"><b>还没有项目</b>先新建项目，再建立人员与项目的关系</div></td></tr>'; }
   rows.forEach(function(p){
-    h+='<tr><td>'+esc(p['项目编号'])+'</td><td><b>'+esc(p['项目名称'])+'</b></td><td>'+esc(p['项目地点'])+'</td><td>'+esc(p['负责人'])+'</td>'+
+    h+='<tr data-prjid="'+esc(p.__id)+'"><td>'+esc(p['项目编号'])+'</td><td><b>'+esc(p['项目名称'])+'</b></td><td>'+esc(p['项目地点'])+'</td><td>'+esc(p['负责人'])+'</td>'+
       '<td><span class="tag '+(p['状态']==='进行中'?'ok':p['状态']==='已结束'?'':'warn')+'">'+esc(p['状态'])+'</span></td>'+
       '<td>'+esc(p['备注'])+'</td><td>'+editBtns('edit-project',p.__id)+'</td></tr>';
   });
@@ -1425,7 +1481,7 @@ function renderPeople(){
     }
     if(!p['护照照片']&&!p['签证照片']) shots+='<span class="none">未上传</span>';
     shots+='</div>';
-    h+='<tr><td>'+esc(p['人员编号'])+'</td><td><b>'+esc(p['姓名'])+'</b>'+(p['人员类别']==='中国员工'?'':' <span class="tag">'+esc(p['人员类别'])+'</span>')+'</td>'+
+    h+='<tr data-pid="'+esc(p.__id)+'"><td>'+esc(p['人员编号'])+'</td><td><b>'+esc(p['姓名'])+'</b>'+(p['人员类别']==='中国员工'?'':' <span class="tag">'+esc(p['人员类别'])+'</span>')+'</td>'+
       '<td><span class="job-tag">'+esc(p['职务']||'未设置')+'</span></td>'+
       '<td>'+esc(prjs.join('、')||'—')+'</td>'+
       '<td>'+esc(maskCert(p['护照号']))+'</td><td>'+esc(p['护照到期日期']||'—')+'</td>'+
@@ -1843,7 +1899,7 @@ function renderLoans(){
     var p=personById(r['人员编号']);
     var d=String(r['开始日期']||'');
     var seg=isLoan?('借款 '+d):(d+(r['结束日期']&&r['结束日期']!==d?' ~ '+r['结束日期']:''));
-    h+='<tr><td>'+esc((p&&p['人员编号']?p['人员编号']+' ':'')+(r['人员姓名']||''))+'</td>'+
+    h+='<tr data-lrid="'+esc(r.__id)+'"><td>'+esc((p&&p['人员编号']?p['人员编号']+' ':'')+(r['人员姓名']||''))+'</td>'+
       '<td><span class="tag '+(isLoan?'warn':'ok')+'">'+(isLoan?'借款':'休息')+'</span></td>'+
       '<td>'+esc(r['项目名称']||'—')+'</td><td>'+esc(seg)+'</td>'+
       '<td>'+(isLoan?'—':rd+' 天')+'</td><td>'+(la?'Rp '+la.toLocaleString('en-US')+'<div class="sub">≈ '+fmtRmb(la)+'</div>':'—')+'</td><td>'+esc(r['经手人']||'—')+'</td><td>'+esc(r['备注']||'')+'</td>'+
@@ -5939,6 +5995,229 @@ function tripDelSibling(id){
   }).catch(function(e){ toast(errText(e)); });
 }
 
+// ============ 全局搜索 ============
+var SOV_MAX=6, SOV_ITEMS=[], SOV_ACTIVE=-1;
+function sovNorm(s){ return String(s==null?'':s).toLowerCase(); }
+function sovTerms(q){ return String(q||'').trim().toLowerCase().split(/\s+/).filter(Boolean); }
+function sovHit(hay,terms){ for(var i=0;i<terms.length;i++){ if(String(hay).indexOf(terms[i])<0) return false; } return true; }
+function sovJoin(arr){ return arr.filter(function(x){ return x!==null&&x!==undefined&&x!==''; }).join(' · '); }
+function sovMark(str,terms){
+  str=String(str==null?'':str);
+  if(!str) return '';
+  if(!terms||!terms.length) return esc(str);
+  var low=str.toLowerCase(), out='', i=0, guard=0;
+  while(i<str.length && guard++<300){
+    var best=-1, bl=0;
+    for(var k=0;k<terms.length;k++){
+      var t=terms[k]; if(!t) continue;
+      var p=low.indexOf(t,i);
+      if(p>=0 && (best<0 || p<best || (p===best && t.length>bl))){ best=p; bl=t.length; }
+    }
+    if(best<0){ out+=esc(str.slice(i)); return out; }
+    out+=esc(str.slice(i,best))+'<mark class="sov-mark">'+esc(str.slice(best,best+bl))+'</mark>';
+    i=best+bl;
+  }
+  out+=esc(str.slice(i));
+  return out;
+}
+function sovCollect(terms){
+  var d=state.data||{}, cats=[];
+  function add(label,tag,items){ if(items.length) cats.push({label:label,tag:tag,total:items.length,items:items.slice(0,SOV_MAX)}); }
+  var list;
+
+  // 人员档案
+  list=[];
+  (d.people||[]).forEach(function(p){
+    var hay=sovNorm([p['人员编号'],p['姓名'],p['姓名拼音'],p['部门'],p['职务'],p['护照号'],p['签证号码'],p['手机'],p['备注'],p['国籍地区'],p['紧急联系人']].join(' '));
+    if(!sovHit(hay,terms)) return;
+    list.push({kind:'person',id:p.__id,kw:p['人员编号']||p['姓名'],title:p['姓名']||'',
+      sub:sovJoin([p['人员编号'],p['职务'],p['部门'],p['人员类别'],p['在职状态'],p['护照号'],p['签证号码'],p['姓名拼音'],p['手机'],p['备注']])});
+  });
+  add('人员档案','人员',list);
+
+  // 项目
+  list=[];
+  (d.projects||[]).forEach(function(p){
+    var hay=sovNorm([p['项目编号'],p['项目名称'],p['项目地点'],p['负责人'],p['备注'],p['状态']].join(' '));
+    if(!sovHit(hay,terms)) return;
+    list.push({kind:'project',id:p.__id,kw:p['项目编号']||p['项目名称'],title:p['项目名称']||p['项目编号']||'',
+      sub:sovJoin([p['项目编号'],p['项目地点'],p['负责人']?('负责人 '+p['负责人']):'',p['状态'],p['备注']])});
+  });
+  add('项目','项目',list);
+
+  // 签证与证件（含人员档案同步出的护照/签证）
+  list=[];
+  (typeof certRows==='function'?certRows():(d.certs||[])).forEach(function(c){
+    var hay=sovNorm([c['人员姓名'],c['证件类型'],c['证件号码'],c['状态'],c['备注']].join(' '));
+    if(!sovHit(hay,terms)) return;
+    list.push({kind:'cert',id:c.__id,kw:c['证件号码']||c['人员姓名'],title:(c['人员姓名']||'')+(c['证件类型']?(' · '+c['证件类型']):''),
+      sub:sovJoin([c['证件号码'],c['到期日期']?('到期 '+c['到期日期']):'',c['状态'],c['备注']])});
+  });
+  add('签证与证件','证件',list);
+
+  // 出入境行程
+  list=[];
+  (d.trips||[]).forEach(function(t){
+    var hay=sovNorm([t['人员姓名'],t['航班号'],t['出发城市'],t['到达城市'],t['事由'],t['备注'],t['项目名称'],t['出发日期'],t['计划返回日期'],t['实际返回日期'],t['状态']].join(' '));
+    if(!sovHit(hay,terms)) return;
+    list.push({kind:'trip',id:t['人员编号'],title:t['人员姓名']||'',
+      sub:sovJoin([t['出发日期'],(t['出发城市']||t['到达城市'])?((t['出发城市']||'')+'→'+(t['到达城市']||'')):'',t['航班号'],t['状态'],t['项目名称']])});
+  });
+  add('出入境行程','行程',list);
+
+  // 项目关系
+  list=[];
+  (d.rels||[]).forEach(function(r){
+    var hay=sovNorm([r['人员姓名'],r['项目名称'],r['岗位'],r['项目内部门班组'],r['参与状态'],r['备注'],r['起始日期'],r['结束日期']].join(' '));
+    if(!sovHit(hay,terms)) return;
+    list.push({kind:'rel',id:r.__id,title:(r['人员姓名']||'')+(r['项目名称']?(' → '+r['项目名称']):''),
+      sub:sovJoin([r['岗位'],r['项目内部门班组'],r['参与状态'],(r['起始日期']||r['结束日期'])?((r['起始日期']||'')+' ~ '+(r['结束日期']||'')):'',r['备注']])});
+  });
+  add('项目关系','关系',list);
+
+  // 借款与休息
+  list=[];
+  (d.loan_rest||[]).forEach(function(r){
+    var amt=Number(r['借款金额'])||0, isLoan=(r['类型']||'休息')==='借款';
+    var hay=sovNorm([r['人员姓名'],r['项目名称'],r['类型'],r['经手人'],r['备注'],r['开始日期'],r['结束日期'],isLoan&&amt?('rp '+amt):''].join(' '));
+    if(!sovHit(hay,terms)) return;
+    list.push({kind:'loan',id:r.__id,kw:r['人员姓名']||'',title:(r['人员姓名']||'')+' · '+(isLoan?'借款':'休息'),
+      sub:sovJoin([r['项目名称'],r['开始日期']?((r['结束日期']&&r['结束日期']!==r['开始日期'])?(r['开始日期']+' ~ '+r['结束日期']):r['开始日期']):'',isLoan?(amt?('Rp '+amt.toLocaleString('en-US')):''):(r['休息天数']?r['休息天数']+' 天':''),r['经手人'],r['备注']])});
+  });
+  add('借款与休息','借款',list);
+
+  // 印尼机长
+  list=[];
+  (d.captains||[]).forEach(function(c){
+    var hay=sovNorm([c['英文名'],c['中文名'],c['身份证号'],c['手机'],c['备注'],c['员工类型'],c['状态']].join(' '));
+    if(!sovHit(hay,terms)) return;
+    list.push({kind:'captain',id:c.__id,title:(c['英文名']||'')+(c['中文名']?(' · '+c['中文名']):''),
+      sub:sovJoin([c['员工类型'],c['状态'],c['身份证号']?('身份证 '+c['身份证号']):'',c['手机'],c['备注']])});
+  });
+  add('印尼机长','机长',list);
+
+  return cats;
+}
+function sovRender(q){
+  var box=$('searchResults'); if(!box) return;
+  var terms=sovTerms(q);
+  SOV_ITEMS=[]; SOV_ACTIVE=-1;
+  if(!terms.length){
+    box.innerHTML='<div class="sov-empty"><b>全局搜索</b>输入关键词，一次搜遍人员、证件、行程、项目、项目关系、借款与休息、印尼机长<br>可用姓名、编号、护照号、签证号、航班号、项目名、证件号、手机号</div>';
+    return;
+  }
+  var cats=sovCollect(terms), total=0, html='';
+  cats.forEach(function(sec){
+    total+=sec.items.length;
+    html+='<div class="sov-sec-t">'+esc(sec.label)+'<i>'+sec.total+'</i></div>';
+    sec.items.forEach(function(it){
+      var idx=SOV_ITEMS.length; SOV_ITEMS.push(it);
+      html+='<div class="sov-item" data-sov-idx="'+idx+'"><span class="sov-k">'+esc(sec.tag)+'</span><div class="sov-mi">'+
+        '<div class="sov-t">'+sovMark(it.title,terms)+'</div><div class="sov-d">'+sovMark(it.sub,terms)+'</div></div></div>';
+    });
+    if(sec.total>sec.items.length) html+='<div class="sov-more">共 '+sec.total+' 条，仅显示前 '+sec.items.length+' 条；输入更多关键词缩小范围</div>';
+  });
+  if(!total){
+    box.innerHTML='<div class="sov-empty"><b>没有找到匹配「'+esc(String(q||'').trim())+'」的记录</b>换个关键词试试，或只输入姓名 / 编号 / 号码里的几位</div>';
+    return;
+  }
+  box.innerHTML=html;
+  SOV_ACTIVE=0;
+  sovSyncActive();
+}
+function sovSyncActive(){
+  var box=$('searchResults'); if(!box) return;
+  var nodes=box.querySelectorAll('.sov-item');
+  for(var i=0;i<nodes.length;i++){
+    var on=(i===SOV_ACTIVE);
+    nodes[i].classList.toggle('active',on);
+    if(on){ try{ nodes[i].scrollIntoView({block:'nearest'}); }catch(e){} }
+  }
+}
+function sovMove(d){
+  if(!SOV_ITEMS.length) return;
+  SOV_ACTIVE=(SOV_ACTIVE+d+SOV_ITEMS.length)%SOV_ITEMS.length;
+  sovSyncActive();
+}
+function sovOpen(){
+  var ov=$('searchOv'); if(!ov) return;
+  if($('appMain') && $('appMain').style.display==='none') return;
+  ov.classList.add('show');
+  var inp=$('searchInput'); if(inp) inp.value='';
+  sovRender('');
+  setTimeout(function(){ try{ inp.focus(); }catch(e){} }, 30);
+}
+function sovClose(){ var ov=$('searchOv'); if(ov) ov.classList.remove('show'); }
+function sovFlash(tblId, sel){
+  var tb=$(tblId); if(!tb) return;
+  var tr=null; try{ tr=tb.querySelector(sel); }catch(e){}
+  if(!tr) return;
+  tr.classList.add('hl');
+  if(tr.scrollIntoView){ try{ tr.scrollIntoView({behavior:'smooth',block:'center'}); }catch(e){ tr.scrollIntoView(); } }
+  setTimeout(function(){ tr.classList.remove('hl'); },6000);
+}
+function sovGoto(it){
+  if(!it) return;
+  sovClose();
+  var qq=function(v){ return String(v==null?'':v).replace(/"/g,''); };
+  if(it.kind==='person'){
+    switchView('projects'); switchSub('ppl');
+    if($('fPplCat')) $('fPplCat').value=''; if($('fPplStatus')) $('fPplStatus').value=''; if($('fPplJob')) $('fPplJob').value='';
+    $('fPplKw').value=it.kw||''; renderPeople();
+    scrollToId('tblPpl'); sovFlash('tblPpl','tr[data-pid="'+qq(it.id)+'"]');
+  } else if(it.kind==='project'){
+    switchView('projects'); switchSub('prj');
+    if($('fPrjStatus')) $('fPrjStatus').value='';
+    $('fPrjKw').value=it.kw||''; renderProjects();
+    scrollToId('tblPrj'); sovFlash('tblPrj','tr[data-prjid="'+qq(it.id)+'"]');
+  } else if(it.kind==='cert'){
+    switchView('certs');
+    if($('fCertStatus')) $('fCertStatus').value=''; if($('fCertCat')) $('fCertCat').value='';
+    if($('fCertVisa')) $('fCertVisa').value=''; if($('fCertLevel')) $('fCertLevel').value='';
+    $('fCertKw').value=it.kw||''; renderCerts();
+    scrollToId('tblCert'); sovFlash('tblCert','tr[data-key="'+qq(it.id)+'"]');
+  } else if(it.kind==='trip'){
+    switchView('trips');
+    focusTripRow(it.id);
+    scrollToId('tblTrip');
+  } else if(it.kind==='rel'){
+    focusRelRow(it.id);
+  } else if(it.kind==='loan'){
+    switchView('projects'); switchSub('lr');
+    if($('fLrPerson')) $('fLrPerson').value=''; if($('fLrType')) $('fLrType').value=''; if($('fLrYear')) $('fLrYear').value='';
+    $('fLrKw').value=it.kw||''; renderLoans();
+    scrollToId('tblLR'); sovFlash('tblLR','tr[data-lrid="'+qq(it.id)+'"]');
+  } else if(it.kind==='captain'){
+    switchView('projects'); switchSub('cap');
+    state.capPrjFilter=''; renderCaptains();
+    scrollToId('tblCap'); sovFlash('tblCap','tr[data-cap-id="'+qq(it.id)+'"]');
+  }
+}
+(function initGlobalSearch(){
+  var inp=$('searchInput'), box=$('searchResults'), ov=$('searchOv');
+  if(!inp||!box||!ov) return;
+  inp.addEventListener('input',function(){ sovRender(this.value); });
+  inp.addEventListener('keydown',function(e){
+    if(e.isComposing) return;
+    if(e.key==='ArrowDown'){ e.preventDefault(); sovMove(1); }
+    else if(e.key==='ArrowUp'){ e.preventDefault(); sovMove(-1); }
+    else if(e.key==='Enter'){ e.preventDefault(); if(SOV_ITEMS[SOV_ACTIVE]) sovGoto(SOV_ITEMS[SOV_ACTIVE]); }
+    else if(e.key==='Escape'){ e.preventDefault(); sovClose(); }
+  });
+  box.addEventListener('mousemove',function(e){
+    var t=e.target.closest?e.target.closest('.sov-item'):null; if(!t) return;
+    var idx=+t.getAttribute('data-sov-idx');
+    if(isNaN(idx)||idx===SOV_ACTIVE) return;
+    SOV_ACTIVE=idx; sovSyncActive();
+  });
+  box.addEventListener('click',function(e){
+    var t=e.target.closest?e.target.closest('.sov-item'):null; if(!t) return;
+    var idx=+t.getAttribute('data-sov-idx');
+    if(SOV_ITEMS[idx]) sovGoto(SOV_ITEMS[idx]);
+  });
+  ov.addEventListener('click',function(e){ if(e.target===ov) sovClose(); });
+})();
+
 // ============ 视图切换 ============
 function switchView(v){
   state.view=v;
@@ -6045,6 +6324,8 @@ document.addEventListener('click',function(e){
     case 'show-login-otp': switchAuthForm('login-otp'); break;
     case 'show-login': switchAuthForm('login'); break;
     case 'refresh': loadAll().then(refreshAll); toast('已刷新'); break;
+    case 'open-search': sovOpen(); break;
+    case 'search-close': sovClose(); break;
     case 'export': exportJSON(); break;
     case 'export-cert': closeModal(); exportCSV('cert'); break;
     case 'export-cert-passport': openCertExportModal('passport'); break;
@@ -6430,6 +6711,13 @@ if($('iview')){
 }
 document.addEventListener('keydown',function(e){
   if(e.key==='Escape' && $('iview') && $('iview').classList.contains('show')) closePhoto();
+  if(e.key==='Escape' && $('searchOv') && $('searchOv').classList.contains('show')) sovClose();
+  if((e.ctrlKey||e.metaKey) && (e.key==='k' || e.key==='K')){
+    e.preventDefault();
+    var si=$('searchInput');
+    if($('searchOv') && $('searchOv').classList.contains('show')){ try{ si.focus(); si.select(); }catch(_){} }
+    else sovOpen();
+  }
   if(e.key==='Enter'){
     var ae=document.activeElement;
     if(ae && (ae.id==='lgEmail' || ae.id==='lgPwd')){ e.preventDefault(); doLogin(); }
@@ -7573,3 +7861,4 @@ else boot();
 </script>
 </body>
 </html>
+sov-panel
