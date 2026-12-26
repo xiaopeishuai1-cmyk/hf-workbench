@@ -1935,12 +1935,12 @@ function capAttModalHTML(){
     var t=capTypeOf(c), cls=(t==='正式机长')?'':' is-temp';
     return '<b class="cap-name-en'+cls+'">'+esc(c['英文名']||'')+'</b>'+(c['中文名']?' <span class="cap-name-zh'+cls+'">'+esc(c['中文名'])+'</span>':'');
   }
-  function infoHTML(c){
+  function infoHTML(c,inTable){
     var t=capTypeOf(c);
     return '<div class="cap-att-info">'+nmHTML(c)+
       '<span class="tag '+capTypeTagCls(t)+'">'+esc(t)+'</span>'+
       '<span class="sub" style="margin:0">'+(capPrjIdsOf(c).length?esc(capPrjNamesOf(c).join(' / ')):'未分配项目')+'</span>'+
-      (capAttEligible(c)?'':' <span class="cap-manual-tag" title="不属于默认考勤范围（小工 / 翻译 / 未分配项目），已加入本月考勤表">手动加入</span>')+
+      (inTable&&!capAttEligible(c)?' <span class="cap-manual-tag" title="不属于默认考勤范围（小工 / 翻译 / 未分配项目），已手动加入本月考勤表">手动加入</span>':'')+
       '</div>';
   }
   var h='<div class="hint" style="margin:0 0 10px">这里管理 <b>'+esc(month)+'</b> 月考勤表的人员：点「移出」把人员从本月考勤表去掉（只影响本月，其他月份不受影响；该人本月已登记的请假/上色会一并清空），点「＋ 加入」可随时加回。考勤表默认只包含「正式机长 / 临时机长」且已分配项目的人员，<b>长期小工、翻译、未分配项目</b>默认不参与。</div>';
@@ -1950,7 +1950,7 @@ function capAttModalHTML(){
   }else{
     h+='<div class="cap-att-list">';
     list.forEach(function(c){
-      h+='<div class="cap-att-item">'+infoHTML(c)+
+      h+='<div class="cap-att-item">'+infoHTML(c,true)+
         '<button type="button" class="btn danger sm" data-act="cap-att-remove" data-cid="'+esc(c.__id)+'">移出</button></div>';
     });
     h+='</div>';
@@ -1962,7 +1962,7 @@ function capAttModalHTML(){
     h+='<div class="cap-att-list">';
     cand.forEach(function(c){
       var wasRemoved=(function(){ var r=capRow(month,c.__id); return !!(r&&capRowExcluded(r)); })();
-      h+='<div class="cap-att-item">'+infoHTML(c)+
+      h+='<div class="cap-att-item">'+infoHTML(c,false)+
         '<button type="button" class="btn sm" data-act="cap-att-add" data-cid="'+esc(c.__id)+'">'+(wasRemoved?'↩ 恢复':'＋ 加入')+'</button></div>';
     });
     h+='</div>';
